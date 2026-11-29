@@ -20,46 +20,25 @@ const pageFiles = {
     capillary: 'pages/capillary.html',
     specialists: 'pages/specialists.html',
     chromosomal: 'pages/chromosomal.html',
-    singlegene: 'pages/singlegene.html'
+    singlegene: 'pages/singlegene.html',
+    multifactorial: 'pages/multifactorial.html',
+    mitochondrial: 'pages/mitochondrial.html',
+    centers: 'pages/centers.html',
+    therapies: 'pages/therapies.html',
+    trials: 'pages/trials.html',
+    insurance: 'pages/insurance.html',
+    forums: 'pages/forums.html',
+    caregiver: 'pages/caregiver.html',
+    stories: 'pages/stories.html',
+    events: 'pages/events.html',
+    publications: 'pages/publications.html',
+    articles: 'pages/articles.html',
+    glossary: 'pages/glossary.html',
+    faqs: 'pages/faqs.html'
 };
 
-// All other pages use the placeholder
+// Only the CAD / 3D model experiences remain placeholders.
 const placeholderPages = {
-    multifactorial: {
-        title: 'Multifactorial / Complex Disorders',
-        sub: 'Conditions influenced by multiple genes and environmental factors',
-        icon: 'fa-flask',
-        breadcrumb: 'Genetic Diseases',
-        msg: 'Resources for multifactorial disorders including diabetes, heart disease, and cleft palate.'
-    },
-    mitochondrial: {
-        title: 'Mitochondrial Disorders',
-        sub: 'Conditions caused by dysfunctional mitochondria',
-        icon: 'fa-flask',
-        breadcrumb: 'Genetic Diseases',
-        msg: 'Content on Leigh syndrome, MELAS, LHON, and more.'
-    },
-    venous: {
-        title: 'Venous Malformations',
-        sub: 'Low-flow vascular anomalies of the venous system',
-        icon: 'fa-flask',
-        breadcrumb: 'Vascular Malformations',
-        msg: 'Comprehensive information on venous malformations.'
-    },
-    lymphatic: {
-        title: 'Lymphatic Malformations',
-        sub: 'Abnormal growths of the lymphatic system',
-        icon: 'fa-flask',
-        breadcrumb: 'Vascular Malformations',
-        msg: 'Information on macrocystic, microcystic, and mixed lymphatic malformations.'
-    },
-    capillary: {
-        title: 'Capillary Malformations',
-        sub: 'Port-wine stains and related capillary anomalies',
-        icon: 'fa-flask',
-        breadcrumb: 'Vascular Malformations',
-        msg: 'Resources on port-wine stains and Sturge-Weber syndrome.'
-    },
     bycondition: {
         title: '3D Models by Condition',
         sub: 'Browse interactive models grouped by diagnosis',
@@ -81,97 +60,6 @@ const placeholderPages = {
         breadcrumb: '3D Models',
         msg: 'The interactive anatomy viewer is under development.'
     },
-    specialists: {
-        title: 'Find a Specialist',
-        sub: 'Search by condition, specialty, or location',
-        icon: 'fa-user-md',
-        breadcrumb: 'Treatment Resources',
-        msg: 'A comprehensive directory of specialists is being built.'
-    },
-    centers: {
-        title: 'Treatment Centers',
-        sub: 'Centers of excellence by region',
-        icon: 'fa-hospital',
-        breadcrumb: 'Treatment Resources',
-        msg: 'A searchable map of treatment centers is being developed.'
-    },
-    therapies: {
-        title: 'Treatment Options & Therapies',
-        sub: 'Surgery, sclerotherapy, embolization, medications',
-        icon: 'fa-pills',
-        breadcrumb: 'Treatment Resources',
-        msg: 'Detailed treatment guides for each condition.'
-    },
-    trials: {
-        title: 'Clinical Trials',
-        sub: 'Active studies, eligibility, and enrollment',
-        icon: 'fa-microscope',
-        breadcrumb: 'Treatment Resources',
-        msg: 'A searchable database of relevant clinical trials.'
-    },
-    insurance: {
-        title: 'Insurance & Financial Resources',
-        sub: 'Coverage guides and assistance programs',
-        icon: 'fa-hand-holding-usd',
-        breadcrumb: 'Treatment Resources',
-        msg: 'Guides on insurance and financial assistance.'
-    },
-    forums: {
-        title: 'Patient Forums',
-        sub: 'Connect with others who understand your journey',
-        icon: 'fa-comments',
-        breadcrumb: 'Community & Support',
-        msg: 'Discussion boards by condition are being set up.'
-    },
-    caregiver: {
-        title: 'Caregiver Support Groups',
-        sub: 'Family networks and peer connections',
-        icon: 'fa-hands-helping',
-        breadcrumb: 'Community & Support',
-        msg: 'Support groups for caregivers and families.'
-    },
-    stories: {
-        title: 'Patient Stories & Testimonials',
-        sub: 'Real experiences from patients and families',
-        icon: 'fa-book-open',
-        breadcrumb: 'Community & Support',
-        msg: 'Patient journeys and lived experiences.'
-    },
-    events: {
-        title: 'Events & Webinars',
-        sub: 'Conferences, Q&As, and awareness days',
-        icon: 'fa-calendar-alt',
-        breadcrumb: 'Community & Support',
-        msg: 'Upcoming webinars and events.'
-    },
-    publications: {
-        title: 'Research & Publications',
-        sub: 'Peer-reviewed studies and latest findings',
-        icon: 'fa-file-medical-alt',
-        breadcrumb: 'Learn & Research',
-        msg: 'Curated research papers and publications.'
-    },
-    articles: {
-        title: 'Educational Articles',
-        sub: 'Plain-language explainers and guides',
-        icon: 'fa-newspaper',
-        breadcrumb: 'Learn & Research',
-        msg: 'Easy-to-understand articles about each condition.'
-    },
-    glossary: {
-        title: 'Glossary of Terms',
-        sub: 'Medical vocabulary, A-Z definitions',
-        icon: 'fa-spell-check',
-        breadcrumb: 'Learn & Research',
-        msg: 'A comprehensive glossary of medical terms.'
-    },
-    faqs: {
-        title: 'Frequently Asked Questions',
-        sub: 'Common questions by topic area',
-        icon: 'fa-question-circle',
-        breadcrumb: 'Learn & Research',
-        msg: 'Answers to common questions.'
-    }
 };
 
 // Search conditions list
@@ -334,7 +222,7 @@ function buildPlaceholder(id) {
     const p = placeholderPages[id];
 
     if (!p) {
-        return '<div class="coming-soon"><i class="fas fa-flask"></i><h3>Coming Soon</h3></div>';
+        return '<div class="coming-soon"><i class="fas fa-circle-info"></i><h3>Page information is unavailable</h3></div>';
     }
 
     return `
@@ -348,7 +236,7 @@ function buildPlaceholder(id) {
         <div class="title-bar"></div>
         <div class="coming-soon">
             <i class="fas ${p.icon}"></i>
-            <h3>Detailed Content Coming Soon</h3>
+            <h3>3D model content in progress</h3>
             <p>${p.msg}</p>
         </div>
     `;
@@ -531,7 +419,7 @@ function searchSelect(name) {
     if (searchMap[key]) {
         loadPage(searchMap[key]);
     } else {
-        showToast(`${name} information is coming soon.`);
+        showToast(`No page is linked to ${name} yet.`);
     }
 }
 
@@ -692,6 +580,107 @@ function openCondition(id, tab) {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') toggleMenu(false);
 });
+
+// AI disease education and navigation chat. The server keeps the API key private.
+function initHelpChat() {
+    const bubble = document.getElementById('chatBubble');
+    const panel = document.getElementById('helpChat');
+    const close = document.getElementById('closeHelpChat');
+    const form = document.getElementById('helpChatForm');
+    const input = document.getElementById('helpChatInput');
+    const messages = document.getElementById('helpChatMessages');
+    if (!bubble || !panel || !close || !form || !input || !messages) return;
+    const routeCategories = {
+        combined: 'vascular', avms: 'vascular', vascular: 'vascular', venous: 'vascular', lymphatic: 'vascular', capillary: 'vascular',
+        chromosomal: 'genetic', singlegene: 'genetic', 'singlegene-marfan': 'genetic', 'singlegene-eds': 'genetic', multifactorial: 'genetic', mitochondrial: 'genetic',
+        specialists: 'treatment', centers: 'treatment', therapies: 'treatment', trials: 'treatment', insurance: 'treatment',
+        forums: 'community', caregiver: 'community', stories: 'community', events: 'community',
+        publications: 'learn', articles: 'learn', glossary: 'learn', faqs: 'learn',
+        bycondition: '3d', bybody: '3d', viewer: '3d'
+    };
+
+    const setOpen = (open) => {
+        panel.classList.toggle('is-open', open);
+        panel.setAttribute('aria-hidden', String(!open));
+        panel.inert = !open;
+        bubble.setAttribute('aria-expanded', String(open));
+        if (open) input.focus();
+        else bubble.focus();
+    };
+    const addMessage = (text, role, action) => {
+        const item = document.createElement('div');
+        item.className = `help-chat-message ${role}`;
+        const copy = document.createElement('p');
+        copy.textContent = text;
+        item.appendChild(copy);
+        if (action) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'help-chat-action';
+            button.textContent = action.label;
+            button.addEventListener('click', () => {
+                action.run();
+                setOpen(false);
+            });
+            item.appendChild(button);
+        }
+        messages.appendChild(item);
+        messages.scrollTop = messages.scrollHeight;
+    };
+    const conversation = [];
+
+    bubble.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
+    close.addEventListener('click', () => setOpen(false));
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const question = input.value.trim();
+        if (!question) return;
+        addMessage(question, 'user');
+        conversation.push({ role: 'user', content: question });
+        input.value = '';
+        input.disabled = true;
+        const sendButton = form.querySelector('button[type="submit"]');
+        if (sendButton) sendButton.disabled = true;
+        const thinking = document.createElement('div');
+        thinking.className = 'help-chat-message assistant';
+        thinking.textContent = 'Thinking…';
+        thinking.setAttribute('aria-label', 'Assistant is responding');
+        messages.appendChild(thinking);
+        messages.scrollTop = messages.scrollHeight;
+
+        try {
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: conversation.slice(-10) })
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'The assistant could not answer right now.');
+
+            conversation.push({ role: 'assistant', content: result.answer });
+            const routeId = result.pageId && (pageFiles[result.pageId] || placeholderPages[result.pageId])
+                ? result.pageId : null;
+            const action = routeId ? {
+                label: `Open ${result.pageTitle || 'related section'}`,
+                run: () => {
+                    loadPage(routeId);
+                    updateNav(routeCategories[routeId] || '');
+                }
+            } : null;
+            thinking.remove();
+            addMessage(result.answer, 'assistant', action);
+        } catch (error) {
+            thinking.remove();
+            addMessage(error.message || 'I could not connect to the assistant. Please try again.', 'assistant');
+        } finally {
+            input.disabled = false;
+            if (sendButton) sendButton.disabled = false;
+            input.focus();
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initHelpChat);
 
 // Condition-to-program guidance. Center-level entries are not endorsements of a particular clinician.
 const specialistCenterProfiles = {

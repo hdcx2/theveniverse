@@ -385,9 +385,25 @@
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <button type="button" id="chatBubble">
+    <button type="button" id="chatBubble" aria-controls="helpChat" aria-expanded="false">
         <i class="fas fa-comment-dots"></i> Need Help?
     </button>
+
+    <section id="helpChat" class="help-chat" aria-label="Website help chat" aria-hidden="true" inert>
+        <header class="help-chat-header">
+            <div><strong>The Veniverse Assistant</strong><span>Ask about a disease or site topic</span></div>
+            <button type="button" id="closeHelpChat" aria-label="Close help chat">&times;</button>
+        </header>
+        <div id="helpChatMessages" class="help-chat-messages" role="log" aria-live="polite">
+            <div class="help-chat-message assistant">Hi! Ask me about a disease or condition in The Veniverse. I can explain general information and help you open the matching section.</div>
+        </div>
+        <form id="helpChatForm" class="help-chat-form">
+            <label class="sr-only" for="helpChatInput">Your question</label>
+            <input id="helpChatInput" type="text" placeholder="Ask about a disease..." autocomplete="off" maxlength="1000" required>
+            <button type="submit" aria-label="Send question"><i class="fas fa-paper-plane"></i></button>
+        </form>
+        <p class="help-chat-note">AI answers are for learning, may be incorrect, and are not medical advice. Questions are sent to OpenAI; don’t include personal health details.</p>
+    </section>
 
     <script src="app.js"></script>
 </body>
